@@ -1,0 +1,42 @@
+# obsidian_work_month
+
+A small Rust CLI tool that generates daily Obsidian notes for a given month using a template (`Work day`) via the `obsidian` CLI.
+
+## Prerequisites
+
+- [Rust / Cargo](https://www.rust-lang.org/tools/install)
+- `obsidian` CLI available on your `PATH`
+- An Obsidian template named `Work day` in your vault
+
+## Usage
+
+Run the tool with `cargo run`, passing the target month (`--start-date`) and the **vault-relative** destination folder (`--output-path`):
+
+```bash
+cargo run -- --start-date YYYY/MM --output-path <path/relative/to/vault>
+```
+
+### Example
+
+```bash
+cargo run -- --start-date 2027/01 --output-path "" 
+```
+
+In the example above the markdown files will go into a subdirectory `2027/Jan`
+
+> **Important:** `--output-path` must be relative to your Obsidian vault root (e.g., `Work/2027/Jan`).
+
+### Debug Logging
+
+This project uses `env_logger`. Set `RUST_LOG` to see more output:
+
+```bash
+RUST_LOG=debug cargo run -- --start-date 2027/01 --output-path Work/2027/Jan
+```
+
+## Notes / Options
+
+- `-s, --start-date <START_DATE>`: Start date in `YYYY/MM` format (`YYYY-MM` is also accepted).
+- `-o, --output-path <OUTPUT_PATH>`: Output folder path **relative to your Obsidian vault root**.
+- Each generated note is named `YYYY-MM-DD` and created using `template=Work day`.
+
